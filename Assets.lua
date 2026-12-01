@@ -254,7 +254,15 @@ local HearthItemsAndSpell = {
 	[265100] = 1273401,
 	[257736] = 1261979,
 	[263489] = 1270583,
+	[264367] = 1299014,
+	[281136] = 1310234,
+	--[163206] = 279066, -- from BFA beta, never made it into the game
+	[288912] = 1310840,
 };
+
+-- 284164 creates a hearthstone, but isn't a hearthstone itself.
+-- probably should handle something specific for it later.
+-- created item 284163 spell ID 1315212
 
 Hearthbag.HearthItemsAndSpell = HearthItemsAndSpell;
 

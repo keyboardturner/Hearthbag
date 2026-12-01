@@ -20,8 +20,21 @@ f:SetScript("OnEvent", function(self, event, ...)
 
 		if not Hearthbag_DB.Characters then Hearthbag_DB.Characters = {} end
 		
-		local charKey = UnitName("player") .. " - " .. GetRealmName()
-		Hearthbag.CharKey = charKey
+		local firstName, secondArg = UnitName("player");
+		local charKey;
+		if not firstName or firstName == "" then
+			charKey = "UnknownPlayer";
+		elseif Hearthbag.isForever then
+			local fullName = (GetUnitName and GetUnitName("player")) or firstName;
+			if (not GetUnitName or fullName == firstName) and secondArg and secondArg ~= "" then
+				fullName = firstName .. " " .. secondArg;
+			end
+			charKey = fullName;
+		else
+			local realm = (secondArg and secondArg ~= "" and secondArg) or GetRealmName() or "";
+			charKey = (realm ~= "") and (firstName .. " - " .. realm) or firstName;
+		end
+		Hearthbag.CharKey = charKey;
 		
 		if not Hearthbag_DB.Characters[charKey] then
 			Hearthbag_DB.Characters[charKey] = {}
